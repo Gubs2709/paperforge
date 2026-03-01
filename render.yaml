@@ -1,0 +1,15 @@
+# Render.com deployment config — https://render.com/docs/blueprint-spec
+# Drop this file in your repo root; Render auto-detects it on new deploys.
+
+services:
+  - type: web
+    name: paperforge
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: PYTHONUNBUFFERED
+        value: "1"
+    healthCheckPath: /
